@@ -28,7 +28,7 @@
   <parent>
     <groupId>org.kie.kogito.examples</groupId>
     <artifactId>kogito-quarkus-examples</artifactId>
-    <version>999-SNAPSHOT</version>
+    <version>1.44.1.Final</version>
   </parent>
 
   <artifactId>process-postgresql-persistence-quarkus</artifactId>
@@ -36,14 +36,14 @@
   <name>Kogito Example :: Process PostgreSQL Persistence Quarkus</name>
   <description>Process with PostgreSQL persistence - Quarkus</description>
   <properties>
-    <quarkus-plugin.version>3.20.1</quarkus-plugin.version>
+    <quarkus-plugin.version>1.44.1.Final</quarkus-plugin.version>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     <quarkus.platform.group-id>io.quarkus</quarkus.platform.group-id>
-    <quarkus.platform.version>3.20.1</quarkus.platform.version>
+    <quarkus.platform.version>1.44.1.Final</quarkus.platform.version>
     <kogito.bom.group-id>org.kie.kogito</kogito.bom.group-id>
     <kogito.bom.artifact-id>kogito-bom</kogito.bom.artifact-id>
-    <kogito.bom.version>999-SNAPSHOT</kogito.bom.version>
-    <version.org.kie.kogito>999-SNAPSHOT</version.org.kie.kogito>
+    <kogito.bom.version>1.44.1.Final</kogito.bom.version>
+    <version.org.kie.kogito>1.44.1.Final</version.org.kie.kogito>
   </properties>
   <dependencyManagement>
     <dependencies>
@@ -73,12 +73,12 @@
       <artifactId>quarkus-resteasy-jackson</artifactId>
     </dependency>
     <dependency>
-      <groupId>org.jbpm</groupId>
-      <artifactId>jbpm-with-drools-quarkus</artifactId>
+      <groupId>org.kie.kogito</groupId>
+      <artifactId>kogito-quarkus</artifactId>
     </dependency>
     <dependency>
-      <groupId>org.kie</groupId>
-      <artifactId>kie-addons-quarkus-persistence-jdbc</artifactId>
+      <groupId>org.kie.kogito</groupId>
+      <artifactId>kogito-addons-quarkus-persistence-jdbc</artifactId>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
@@ -106,8 +106,18 @@
       <artifactId>rest-assured</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- <dependency> 
+      <groupId>org.kie.kogito</groupId> 
+      <artifactId>kogito-addons-quarkus-process-management</artifactId> 
+      <version>1.44.1.Final</version> 
+    </dependency>
+    <dependency>
+        <groupId>org.kie.kogito</groupId>
+        <artifactId>kogito-addons-quarkus-process-svg</artifactId>
+        <version>1.44.1.Final</version>
+    </dependency> -->
   </dependencies>
-  <build>
+  <!-- <build>
     <finalName>${project.artifactId}</finalName>
     <plugins>
       <plugin>
@@ -123,7 +133,51 @@
         </executions>
       </plugin>
     </plugins>
-  </build>
+  </build> -->
+   <build>
+  <finalName>${project.artifactId}</finalName>
+  <plugins>
+    <plugin>
+      <groupId>${quarkus.platform.group-id}</groupId>
+      <artifactId>quarkus-maven-plugin</artifactId>
+      <version>${quarkus-plugin.version}</version>
+      <executions>
+        <execution>
+          <goals>
+            <goal>build</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-surefire-plugin</artifactId>
+      <version>3.3.1</version>
+      <configuration>
+        <useModulePath>false</useModulePath>
+      </configuration>
+    </plugin>
+
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-failsafe-plugin</artifactId>
+      <version>3.3.1</version>
+      <configuration>
+        <useModulePath>false</useModulePath>
+      </configuration>
+    </plugin>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-checkstyle-plugin</artifactId>
+      <version>3.1.1</version>
+      <configuration>
+        <skip>true</skip>
+      </configuration>
+    </plugin>
+  </plugins>
+  
+</build>
   <profiles>
     <profile>
       <id>events</id>
@@ -134,8 +188,8 @@
       </activation>
       <dependencies>
         <dependency>
-          <groupId>org.kie</groupId>
-          <artifactId>kie-addons-quarkus-events-process</artifactId>
+          <groupId>org.kie.kogito</groupId>
+          <artifactId>kogito-addons-quarkus-events-process</artifactId>
         </dependency>
         <dependency>
           <groupId>io.quarkus</groupId>
